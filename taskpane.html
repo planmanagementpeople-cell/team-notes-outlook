@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Team Notes</title>
+  <link rel="stylesheet" href="taskpane.css"/>
+
+  <!-- Office.js -->
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+
+  <!-- Firebase v8 compat SDK via CDN -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>
+<body>
+
+  <!-- SETUP: first-time username prompt -->
+  <div id="setup-screen">
+    <h2>Team Notes</h2>
+    <p>Enter your name or initials to get started</p>
+    <input type="text" id="username-input" placeholder="e.g. AB" maxlength="20" autocomplete="off"/>
+    <button id="username-save-btn">Continue</button>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app-screen">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-left">
+        <h1>Team Notes</h1>
+        <span class="user-badge" id="user-badge"></span>
+      </div>
+      <div class="header-actions">
+        <button class="btn-resolve" id="resolve-btn" title="Mark as Resolved">Resolve</button>
+        <button class="btn-reopen" id="reopen-btn" title="Re-open thread" style="display:none;">Re-open</button>
+      </div>
+    </div>
+
+    <!-- Resolved banner -->
+    <div class="resolved-banner" id="resolved-banner">&#10003; Resolved</div>
+
+    <!-- Connection status -->
+    <div class="connection-status" id="connection-status">Connecting to server...</div>
+
+    <!-- Notes thread -->
+    <div class="notes-container" id="notes-container">
+      <div class="empty-state" id="empty-state">
+        <div class="icon">&#128172;</div>
+        <div>No notes yet.<br/>Be the first to add one!</div>
+      </div>
+    </div>
+
+    <!-- Input area -->
+    <div class="input-area" id="input-area">
+      <div class="mention-dropdown" id="mention-dropdown"></div>
+      <div class="input-row">
+        <textarea id="note-input" placeholder="Type a note... Use @ to mention" rows="1"></textarea>
+        <button class="btn-send" id="send-btn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- No email selected state (shown outside Office context) -->
+  <div id="no-email-screen" class="no-email" style="display:none;">
+    <div class="icon">&#9993;</div>
+    <div>Open an email to see<br/>team notes for it.</div>
+  </div>
+
+  <script src="taskpane.js"></script>
+</body>
+</html>
